@@ -1,18 +1,92 @@
-<!DOCTYPE html>
+<!-- product/index.html -->
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RainyDays: Product detail page</title>
+
+    <title>RainyDays: Product detail</title>
+
     <link rel="icon" type="image/x-icon" href="../images/RainyDays_Logo.png" />
+
     <link rel="stylesheet" href="../css/styles.css" />
-    <!-- <link rel="stylesheet" href="../css/product-details.css" /> -->
-    <!-- <link rel="stylesheet" href="../css/product.css" /> -->
+
+    <!-- shared shopping cart -->
+    <script defer src="../js/cart.js"></script>
     <script defer src="./product-details.js"></script>
+
+    <!-- my link from font awesome -->
+    <script
+      src="https://kit.fontawesome.com/f96e83bcf8.js"
+      crossorigin="anonymous"
+    ></script>
   </head>
+
   <body>
-    <!-- (2 classes 1.loading 2.hidden) class="loading hidden", is in product.css -->
-    <div id="loadingIndicator" class="loading hidden">Loading product...</div>
-    <div id="container" class="product-container"></div>
+    <div class="page-wrapper">
+      <header class="page-header">
+        <div class="logo-div">
+          <a href="../index.html"
+            ><img
+              class="logo"
+              src="../images/RainyDays_Logo.png"
+              alt="logo of the website"
+              aria-label="Link to home"
+          /></a>
+        </div>
+
+        <!-- mobile navigation -->
+        <input type="checkbox" id="menu-checkbox" />
+
+        <label for="menu-checkbox" class="hamburger-icon">
+          <i class="fas fa-bars fa-2x" aria-hidden="true"></i>
+          <span class="visually-hidden">Open navigation menu</span>
+        </label>
+
+        <!--navigation-->
+        <nav>
+          <a href="../index.html" aria-label="Link to home">Home</a>
+
+          <a aria-label="You are at product-details" class="current">Product</a>
+
+          <a href="../checkout/index.html" aria-label="Link to checkout"
+            >Checkout</a
+          >
+          <div class="basket-container">
+            <button id="basketToggle" aria-label="Open cart">
+              Cart
+              <i
+                class="fas fa-caret-down"
+                aria-label="arrow down, open cart"
+              ></i>
+            </button>
+            <div id="basketDropdown" class="basket-dropdown hidden">
+              <ul id="basketList"></ul>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main class="page-main">
+        <a href="../index.html" class="back-button">Back to Home</a>
+
+        <h1 class="page-title">Product detail</h1>
+
+        <div id="loadingIndicator" class="loading hidden">
+          Loading product...
+        </div>
+
+        <div id="container" class="product-container"></div>
+      </main>
+      <footer>
+        <p>Follow us and stay updated with the latest gear and promotions.</p>
+        <p>
+          Instagram: @RainyDayGear | Twitter: @RainyDayGear | Facebook: Rainy
+          Day Gear
+        </p>
+        <p>Copyright &copy;</p>
+      </footer>
+    </div>
   </body>
 </html>
