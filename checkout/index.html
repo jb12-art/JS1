@@ -1,19 +1,25 @@
-<!-- This is 'shopping basket', all products you choose ends up here  -->
-<!-- this is the new file -->
+<!-- checkout/index.html -->
 
-<!DOCTYPE html>
+<!-- This is 'shopping basket', all products you choose ends up here  -->
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="checkout, jacket, rain jacket" />
+
     <title>RainyDays: Checkout</title>
+
     <link rel="icon" type="image/x-icon" href="../images/RainyDays_Logo.png" />
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
     />
+
     <link rel="stylesheet" href="../css/styles.css" />
+
     <script defer src="../checkout/checkout.js"></script>
 
     <!-- my link from font awesome -->
@@ -22,6 +28,7 @@
       crossorigin="anonymous"
     ></script>
   </head>
+
   <body>
     <div class="page-wrapper">
       <header class="page-header">
@@ -34,13 +41,15 @@
               aria-label="Link to home"
           /></a>
         </div>
-        <!-- noroff vid -->
+
+        <!-- mobile navigation -->
         <input type="checkbox" id="menu-checkbox" />
-        <label for="menu-checkbox" class="hamburger-icon"
-          ><i class="fas fa-bars fa-2x"
-            ><i class="mobile-nav-icon">hamburger-icon</i></i
-          ></label
-        >
+
+        <label for="menu-checkbox" class="hamburger-icon">
+          <i class="fas fa-bars fa-2x" aria-hidden="true"></i>
+          <span class="visually-hidden">Open navigation menu</span>
+        </label>
+
         <!--navigation-->
         <nav>
           <a href="../index.html" aria-label="Link to home">Home</a>
@@ -50,8 +59,11 @@
           >
         </nav>
       </header>
+
       <main class="page-main">
         <section>
+          <a href="../index.html" class="back-button">Back to Home</a>
+
           <h1 class="page-title">Checkout</h1>
           <h2 class="order-overview-text">Order overview</h2>
 
