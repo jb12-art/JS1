@@ -1,82 +1,107 @@
+// checkout/checkout.js
+
 // checkout.js is styled in product.css
-// checkout.js connects to folder/file, checkout/index.html
 // Add and remove product in cart and in checkout page.
 
-const cartItemsContainer = document.getElementById("cart-items");
-const loadingIndicator = document.getElementById("loadingIndicator");
+// HTML elements
+const cartItemsContainer = document.querySelector('#cart-items');
+const loadingIndicator = document.querySelector('#loadingIndicator');
+const totalText = document.querySelector('.total-text');
+
+// Cart functions
+function getCart() {
+  return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function saveCart(cart) {
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Remove products from cart
+function removeFromCart(index) {
+  const cart = getCart();
+
+  cart.splice(index, 1);
+
+  saveCart(cart);
+
+  displayCartItems(); // Re-render after removal
+}
 
 function displayCartItems() {
   // Show loading message
-  loadingIndicator.classList.remove("hidden");
-  cartItemsContainer.innerHTML = ""; // Clear container early
+  loadingIndicator.classList.remove('hidden');
 
-  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cartItemsContainer.innerHTML = ''; // Clear container early
+
+  const cart = getCart();
+
   let total = 0;
 
   // Handle empty cart
   if (cart.length === 0) {
-    cartItemsContainer.innerHTML =
-      '<p class="empty-cart-message">Your cart is empty.</p>';
-    document.querySelector(".total-text").textContent = "Total $0";
-    loadingIndicator.classList.add("hidden");
+    const message = document.createElement('p');
+
+    message.className = 'empty-cart-message';
+    message.textContent = 'Your cart is empty';
+
+    cartItemsContainer.appendChild(message);
+
+    totalText.textContent = 'Total $0';
+
+    loadingIndicator.classList.add('hidden');
+
     return;
   }
 
-  function removeFromCart(productToRemove) {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const indexToRemove = cart.findIndex(
-      (item) => item.id === productToRemove.id
-    );
-    if (indexToRemove > -1) {
-      cart.splice(indexToRemove, 1);
-    }
-    localStorage.setItem("cart", JSON.stringify(cart));
-    displayCartItems(); // Re-render after removal
-  }
-
+  // Display each product
   cart.forEach((item) => {
-    const box = document.createElement("div");
-    const image = document.createElement("img");
-    const content = document.createElement("div");
-    const title = document.createElement("h2");
-    const price = document.createElement("p");
-    const removeBtn = document.createElement("button");
+    const box = document.createElement('div');
+    const image = document.createElement('img');
+    const content = document.createElement('div');
+    const title = document.createElement('h2');
+    const price = document.createElement('p');
+    const removeBtn = document.createElement('button');
 
-    // style is in product.css
-    box.className = "box";
-    image.className = "jacket-image";
-    content.className = "jacket-content";
-    title.className = "jacket-title";
-    price.className = "jacket-price";
-    removeBtn.className = "removeBtn"; // style is in checkout.css
+    // CSS classes in product.css
+    box.className = 'box';
+    image.className = 'jacket-image';
+    content.className = 'jacket-content';
+    title.className = 'jacket-title';
+    price.className = 'jacket-price';
+    removeBtn.className = 'removeBtn'; // style is in checkout.css
 
+    // Product information
     image.src = item.image.url;
     image.alt = item.image.alt;
+
     title.textContent = item.title;
     price.textContent = `$${item.price}`;
-    removeBtn.textContent = "Remove";
 
-    removeBtn.addEventListener("click", () => {
+    // Remove button
+    removeBtn.textContent = 'Remove';
+
+    removeBtn.addEventListener('click', () => {
       removeFromCart(item);
     });
 
+    // Put elements together
     content.appendChild(title);
     content.appendChild(price);
     content.appendChild(removeBtn);
 
     box.appendChild(image);
     box.appendChild(content);
+
     cartItemsContainer.appendChild(box);
 
-    total += item.price;
+    total += Number(item.price) || 0;
   });
 
-  document.querySelector(".total-text").textContent = `Total $${total.toFixed(
-    2
-  )}`;
+  totalText.textContent = `Total $${total.toFixed(2)}`;
 
   // Hide loading message after rendering is done
-  loadingIndicator.classList.add("hidden");
+  loadingIndicator.classList.add('hidden');
 }
 
 displayCartItems();
