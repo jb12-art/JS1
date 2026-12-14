@@ -1,12 +1,16 @@
-/* All styles that can be shared is put here */
+/* css/styles.css */
+/* Global and shared styles */
 
 /* Files that are only needed to be imported are called partials */
 /* These are marked with an underscore: */
-@import url("./product.css");
-@import url("./product-details.css");
-@import url("./checkout.css");
-@import url("./confirmation.css");
-/* Feel free to add as many of these imports as you need */
+@import url('./product.css');
+@import url('./product-details.css');
+@import url('./checkout.css');
+@import url('./confirmation.css');
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0 auto;
@@ -16,7 +20,7 @@ body {
   box-sizing: border-box;
 }
 
-/*div for: header, main, footer. noroff vid*/
+/*div for: header, main, footer. */
 .page-wrapper {
   display: flex;
   flex-direction: column;
@@ -27,7 +31,7 @@ body {
   margin: auto;
   padding-left: 5px;
   padding-right: 5px;
-  padding-top: 28px;
+  padding-top: 5px;
   height: auto;
   max-width: 334px;
   display: flex;
@@ -53,8 +57,8 @@ header {
   margin: auto;
   text-align: center;
   padding-top: 50px;
-  padding-bottom: 30px;
-  font-size: 1.6rem;
+  padding-bottom: 10px;
+  font-size: 2rem;
 }
 
 .page-text-div {
@@ -74,182 +78,125 @@ header {
   padding: 10px 20px;
 }
 
-/* nav & mobile screen */
-@media (max-width: 820px) {
-  /* Cart/ basket */
-  .basket-container {
-    position: relative;
-    display: inline-block;
-    padding: 10px 20px;
-  }
+/*nav & desktop screen*/
 
-  #basketToggle {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-  }
-
-  .basket-dropdown {
-    position: absolute;
-    left: 0em; /* this moves the dropdown to the left side */
-    background-color: white;
-    min-width: 200px;
-    border: 1px solid #000000;
-    z-index: 1000;
-    padding: 15px;
-  }
-
-  .basket-dropdown ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-height: 200px;
-    overflow-y: auto;
-  }
-
-  .basket-dropdown li {
-    font-size: 1rem;
-    margin-bottom: 14px;
-  }
-
-  .hidden {
-    display: none;
-  }
-  /* End of cart/ basket */
-
-  .add-to-cart-button {
-    padding: 6px 16px;
-  }
-
-  nav,
-  #menu-checkbox {
-    display: none;
-  }
-
-  #menu-checkbox:checked ~ nav {
-    display: block;
-  }
-
-  nav {
-    position: absolute;
-    background: lightgrey;
-    left: 0px;
-    margin: auto;
-  }
-
-  .mobile-nav-icon {
-    display: none;
-  }
-
-  nav a {
-    display: block;
-    color: #000;
-    padding: 10px 20px;
-    font-size: 1rem;
-    text-decoration: none;
-  }
-
-  .current {
-    font-weight: bold;
-    text-decoration: underline;
-  }
+/* Cart/ Basket */
+.basket-container {
+  position: relative;
+  display: inline-block;
+  padding: 10px 20px 10px 100px;
 }
 
-/*nav & desktop screen*/
-@media (min-width: 821px) {
-  /* Cart/ Basket */
-  .basket-container {
-    position: relative;
-    display: inline-block;
-    padding: 10px 20px 10px 100px;
-  }
+#basketToggle {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
 
-  #basketToggle {
-    background-color: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-  }
+.basket-dropdown {
+  position: absolute;
+  top: 100%;
+  left: auto;
+  right: 0;
+  background-color: white;
+  width: 380px;
+  max-width: calc(100vw - 30px);
+  box-sizing: border-box;
+  border: 1px solid #000000;
+  z-index: 1000;
+  padding: 15px;
+}
 
-  .basket-dropdown {
-    position: absolute;
-    left: 5em; /* this moves the dropdown to the left side */
-    background-color: white;
-    min-width: 380px;
-    border: 1px solid #000000;
-    z-index: 1000;
-    padding: 15px;
-  }
+.basket-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
 
-  .basket-dropdown ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-height: 200px;
-    overflow-y: auto;
-  }
+.basket-dropdown li {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
 
-  .basket-dropdown li {
-    font-size: 1rem;
-    margin-bottom: 14px;
-  }
+.remove-button {
+  font-size: 0.9rem;
+  margin-left: 4px;
+}
 
-  .remove-button {
-    font-size: 0.9rem;
-  }
+.remove-button:hover {
+  text-decoration: underline;
+  border-color: lightcoral;
+  border-radius: 4px;
+  cursor: pointer;
+}
 
-  .remove-button:hover {
-    text-decoration: underline;
-    border-color: lightcoral;
-    border-radius: 4px;
-  }
+.hidden {
+  display: none;
+}
+/* End of cart/ basket */
 
-  .hidden {
-    display: none;
-  }
-  /* End of cart/ basket */
+/* Cart confirmation message */
+.cart-message {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #ade698;
+  color: black;
+  padding: 12px 20px;
+  border-radius: 6px;
+  z-index: 2000;
+}
 
-  .add-to-cart-button {
-    padding: 6px 16px;
-  }
+.cart-message.hidden {
+  display: none;
+}
 
-  .add-to-cart-button:hover {
-    border-color: lightgreen;
-    border-radius: 4px;
-  }
+.add-to-cart-button {
+  padding: 6px 16px;
+}
 
-  nav,
-  #menu-checkbox {
-    display: none;
-  }
+.add-to-cart-button:hover {
+  border-color: lightgreen;
+  border-radius: 4px;
+}
 
-  nav a {
-    color: #000;
-    padding: 10px 20px;
-    font-size: 1rem;
-    text-decoration: none;
-  }
+#menu-checkbox {
+  display: none;
+}
 
-  nav {
-    padding-top: 15px;
-    position: static;
-    display: flex;
-    justify-content: center;
-  }
+nav,
+#menu-checkbox {
+  display: none;
+}
 
-  .hamburger-icon {
-    display: none;
-  }
+nav a {
+  color: #000;
+  padding: 10px 20px;
+  font-size: 1rem;
+  text-decoration: none;
+}
 
-  a:hover {
-    text-decoration: underline;
-  }
+nav {
+  padding-top: 15px;
+  position: static;
+  display: flex;
+  justify-content: center;
+}
 
-  .current {
-    font-weight: bold;
-    text-decoration: underline;
-  }
+.hamburger-icon {
+  display: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.current {
+  font-weight: bold;
+  text-decoration: underline;
 }
 
 footer {
@@ -257,6 +204,111 @@ footer {
   width: 100%;
   text-align: center;
   background-color: #ade698;
-  padding-top: 10px;
-  padding-bottom: 10px;
+}
+
+/* nav & mobile screen */
+@media (max-width: 600px) {
+  /* Hide navigation until checkbox is checked */
+  nav {
+    position: absolute;
+    display: none;
+    top: 100%;
+    left: 0px;
+    width: 100%;
+    background: lightgrey;
+    flex-direction: column;
+    z-index: 1000;
+  }
+
+  /* Navigation links */
+  nav a {
+    display: block;
+    color: #000;
+    padding: 10px 20px;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  nav,
+  #menu-checkbox {
+    display: none;
+  }
+
+  /* Show navigation when hamburger icon is clicked */
+  #menu-checkbox:checked ~ nav {
+    display: flex;
+  }
+
+  .current {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  .visually-hidden {
+    display: none;
+  }
+
+  /* show hamburger icon */
+  .hamburger-icon {
+    display: block;
+    cursor: pointer;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .mobile-nav-icon {
+    display: none;
+  }
+
+  /* Cart/ basket */
+  .basket-container {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    padding: 10px 20px;
+  }
+
+  #basketToggle {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  .basket-dropdown {
+    position: absolute;
+    top: 100%;
+    right: auto;
+    left: 0;
+    background-color: white;
+    width: 380px;
+    max-width: calc(100vw - 20px);
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #000000;
+    z-index: 1000;
+    padding: 15px;
+  }
+
+  .basket-dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+
+  .basket-dropdown li {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+
+  .hidden {
+    display: none;
+  }
+  /* End of cart/ basket */
+
+  .add-to-cart-button {
+    padding: 6px 16px;
+  }
 }
