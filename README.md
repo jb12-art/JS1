@@ -1,16 +1,20 @@
-# JS1
+# JS1 - RainyDays
 
 Learning HTML, CSS & JavaScript.
 
 ## Description
 
-- JS1 RainyDays is an small e-commerce.
-- Click on a product to see product details.
-- Add products to cart.
-- Remove products from cart.
-- Choose gender of clothing.
-- Go to checkout.
-- Click buy product.
+JS1 RainyDays is an small e-commerce website where users can browse and shop for rain jacket, and other clothes.
+
+Features:
+
+- View all available products.
+- Click on a product to see its details.
+- Add products to the shopping cart.
+- Remove products from shopping cart.
+- Filter clothing by gender.
+- View the total price in checkout.
+- Proceed to the confirmation page.
 
 ## Built with
 
@@ -18,18 +22,34 @@ Learning HTML, CSS & JavaScript.
 - CSS
 - JavaScript
 
+## API
+
+The project uses the Noroff RainyDays API to fetch product information.
+
+https://v2.api.noroff.dev/rainy-days
+
 ## Installing
 
-1. Clone repo:
+Clone the repository:
 
-- https://github.com/jb12-art/PM-Project.git
+https://github.com/jb12-art/PM-Project.git
 
-2. Install the dependencies:
+Open the project folder in your code editor.
 
-- npm install
+If you use VS Code, install the Live Server extension.
 
 ## Running
 
-To run the app, run the following commands:
+Open the project in VS Code.
 
-- npm run start
+Find index.html.
+
+Right-click the file.
+
+Select Open with Live Server.
+
+The website will open in your browser.
+
+## Shopping cart
+
+The shopping cart uses JavaScript and localStorage to save products. Products remain in the cart when navigating between pages or refreshing the browser.

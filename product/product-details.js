@@ -59,7 +59,7 @@ async function fetchProducts() {
 
     // add product to cart and checkout
     addToCartBtn.addEventListener('click', () => {
-      addToCart(product, addToCartBtn);
+      window.addToCart(product, addToCartBtn);
     });
 
     // Put elements together

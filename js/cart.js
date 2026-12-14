@@ -20,7 +20,7 @@ function saveCart(cart) {
 }
 
 // Add products to cart
-function addToCart(product, button) {
+window.addToCart = function addToCart(product, button) {
   const cart = getCart();
 
   cart.push(product);
@@ -54,7 +54,7 @@ function addToCart(product, button) {
   cartMessageTimer = setTimeout(() => {
     message.remove();
   }, 3000);
-}
+};
 
 // Update small cart
 function updateBasketDisplay() {

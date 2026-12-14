@@ -55,7 +55,7 @@ function displayCartItems() {
   }
 
   // Display each product
-  cart.forEach((item) => {
+  cart.forEach((item, index) => {
     const box = document.createElement('div');
     const image = document.createElement('img');
     const content = document.createElement('div');
@@ -82,7 +82,7 @@ function displayCartItems() {
     removeBtn.textContent = 'Remove';
 
     removeBtn.addEventListener('click', () => {
-      removeFromCart(item);
+      removeFromCart(index);
     });
 
     // Put elements together
