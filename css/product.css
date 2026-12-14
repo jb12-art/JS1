@@ -1,140 +1,80 @@
-/* /* CSS-Style connected to the Home page & checkout page. */
-/* Every product has their own product detail page. Click the link and a new page opens. */
+/* css/product.css */
 
-/* Mobile screen */
-@media (max-width: 820px) {
-  /* User is alerted on the page if something goes wrong like an API call. */
-  /* code is in file script.js */
-  .error-message {
-    grid-column: 1 / -1; /* spans all columns/ full width in the grid */
-    text-align: center;
-    color: black;
-    font-size: 1.2rem;
-  }
+/* CSS-Style connected to the Home page & checkout page. */
 
-  /* In Home & product details page. Loading text is shown when waiting for products to load. */
-  .loading {
-    text-align: center;
-    font-size: 1.2rem;
-    margin: 20px;
-  }
-
-  /* In Home & product details page. Loading text is shown when waiting for products to load. */
-  .hidden {
-    display: none;
-  }
-
-  /* style code is also injected into checkout.html */
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 25px;
-    justify-content: center;
-  }
-
-  .box {
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .box:hover {
-    border-width: 1px;
-    border-style: solid;
-  }
-
-  .jacket-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-  }
-
-  .jacket-content {
-    padding: 15px;
-  }
-
-  .jacket-title {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #333;
-    margin-bottom: 10px;
-  }
-
-  .jacket-price {
-    font-size: 1.1rem;
-    color: black;
-    font-weight: bold;
-  }
+/* User is alerted on the page if something goes wrong like an API call. */
+/* code is in file script.js */
+.error-message {
+  grid-column: 1 / -1; /* spans all columns/ full width in the grid */
+  text-align: center;
+  color: black;
+  font-size: 1.2rem;
 }
 
-/* desktop screen */
-@media (min-width: 821px) {
-  /* User is alerted on the page if something goes wrong like an API call. */
-  /* code is in file script.js */
-  .error-message {
-    grid-column: 1 / -1; /* spans all columns/ full width in the grid */
-    text-align: center;
-    color: black;
-    font-size: 1.2rem;
-  }
+/* In Home: index.html & product details page product/index.html. Loading text is shown when waiting for products to load. */
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  margin: 20px;
+}
 
-  /* In Home: index.html & product details page product/index.html. Loading text is shown when waiting for products to load. */
-  .loading {
-    text-align: center;
-    font-size: 1.2rem;
-    margin: 20px;
-  }
+/* In Home: index.html & product details page: product/index.html. Loading text is shown when waiting for products to load. */
+.hidden {
+  display: none;
+}
 
-  /* In Home: index.html & product details page: product/index.html. Loading text is shown when waiting for products to load. */
-  .hidden {
-    display: none;
-  }
+/* style code is also injected into checkout.html */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+}
 
-  /* style code is also injected into checkout.html */
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 25px;
-    justify-content: center;
-  }
+.box {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
 
-  .box {
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-  }
+.jacket-image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  object-position: center;
+}
 
-  .box:hover {
-    border-width: 1px;
-    border-style: solid;
-  }
+.cart-card-message {
+  position: absolute;
+  bottom: 100px;
+  left: 10px;
+  right: 10px;
+  background-color: #ade698;
+  color: black;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  z-index: 5;
+  margin: 0;
+}
 
-  .jacket-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-  }
+.jacket-content {
+  padding: 15px;
+}
 
-  .jacket-content {
-    padding: 15px;
-  }
+.jacket-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: black;
+  margin-bottom: 0 0 10px;
+}
 
-  .jacket-title {
-    margin: 0;
-    font-size: 20px;
-    color: black;
-    margin-bottom: 10px;
-  }
-
-  .jacket-price {
-    font-size: 16px;
-    color: black;
-    font-weight: bold;
-  }
+.jacket-price {
+  font-size: 1.1rem;
+  color: black;
+  font-weight: bold;
 }
