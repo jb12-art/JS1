@@ -1,14 +1,17 @@
+/* css/product-details.css */
+
 /* To center everything on the product details page */
 /* This file connects with JS, product.js and through styles.css */
 
 /* Center the whole container */
 .product-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
-  background-color: rgb(223, 230, 238);
+  gap: 20px;
 }
 
 /* Style for the product box */
@@ -19,6 +22,7 @@
   border: 1px solid #ddd;
   border-radius: 12px;
   background-color: #fff;
+  position: relative;
 }
 
 /* Product image */
@@ -31,7 +35,7 @@
 
 /* Product title */
 .product-title {
-  font-size: 2rem;
+  font-size: 1.6rem;
   margin: 10px 0;
 }
 
@@ -51,10 +55,20 @@
 
 /* Back to products link */
 .back-button {
-  display: inline-block;
-  padding: 8px 18px;
+  margin: auto;
+  margin-top: 10px;
+  max-width: 130px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 8px 14px;
   background-color: #1182fa;
   color: white;
   text-decoration: none;
   border-radius: 6px;
+}
+
+a.current,
+a.current:hover {
+  text-decoration: none;
 }
