@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+<!-- index.html -->
+<!-- home page -->
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,13 +11,20 @@
       content="rainydays, rain jacket, wind, cold, protection"
     />
 
-    <title>RainyDays: Home page</title>
+    <title>RainyDays: Home</title>
+
     <link rel="icon" type="image/x-icon" href="images/RainyDays_Logo.png" />
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
     />
+
     <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- shared shopping cart -->
+    <script defer src="js/cart.js"></script>
+    <!-- home page products -->
     <script defer src="js/script.js"></script>
 
     <!-- my link from font awesome -->
@@ -23,6 +33,7 @@
       crossorigin="anonymous"
     ></script>
   </head>
+
   <body>
     <div class="page-wrapper">
       <header>
@@ -35,13 +46,15 @@
               aria-label="Link to home"
           /></a>
         </div>
+
         <!-- mobile navigation -->
         <input type="checkbox" id="menu-checkbox" />
-        <label for="menu-checkbox" class="hamburger-icon"
-          ><i class="fas fa-bars fa-2x"
-            ><i class="mobile-nav-icon">hamburger-icon</i></i
-          ></label
-        >
+
+        <label for="menu-checkbox" class="hamburger-icon">
+          <i class="fas fa-bars fa-2x" aria-hidden="true"></i>
+          <span class="visually-hidden">Open navigation menu</span>
+        </label>
+
         <!--navigation-->
         <nav>
           <a href="index.html" aria-label="Link to home" class="current"
@@ -65,6 +78,7 @@
           </div>
         </nav>
       </header>
+
       <main class="page-main">
         <section>
           <h1 class="page-title">Keep dry in RainyDays jackets</h1>
