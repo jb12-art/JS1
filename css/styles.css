@@ -163,6 +163,8 @@ header {
 
 .add-to-cart-button {
   padding: 6px 16px;
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .add-to-cart-button:hover {

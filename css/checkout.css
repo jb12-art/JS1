@@ -60,6 +60,8 @@
 
 .removeBtn {
   font-size: 0.9rem;
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .removeBtn:hover {

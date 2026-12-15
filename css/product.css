@@ -39,6 +39,8 @@
   background: white;
   border-radius: 8px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .jacket-image {
@@ -64,6 +66,9 @@
 
 .jacket-content {
   padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
 .jacket-title {
