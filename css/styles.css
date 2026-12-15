@@ -100,7 +100,7 @@ header {
   left: auto;
   right: 0;
   background-color: white;
-  width: 380px;
+  width: 440px;
   max-width: calc(100vw - 30px);
   box-sizing: border-box;
   border: 1px solid #000000;
@@ -121,9 +121,16 @@ header {
   margin-bottom: 14px;
 }
 
+.basket-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
 .remove-button {
   font-size: 0.9rem;
-  margin-left: 4px;
+  flex-shrink: 0;
 }
 
 .remove-button:hover {
@@ -281,13 +288,13 @@ footer {
     right: auto;
     left: 0;
     background-color: white;
-    width: 380px;
-    max-width: calc(100vw - 20px);
+    width: 100%;
+    max-width: calc(100vw);
     min-width: 0;
     box-sizing: border-box;
     border: 1px solid #000000;
     z-index: 1000;
-    padding: 15px;
+    padding: 3px;
   }
 
   .basket-dropdown ul {
